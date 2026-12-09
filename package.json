@@ -6,12 +6,12 @@
   "main": "electron/main.js",
   "author": "AI Cleaner",
   "scripts": {
-    "dev:vite": "node20\\node-v20.18.1-win-x64\\node.exe node_modules\\vite\\bin\\vite.js",
-    "build": "node20\\node-v20.18.1-win-x64\\node.exe node_modules\\vite\\bin\\vite.js build",
+    "dev:vite": "node node_modules\\vite\\bin\\vite.js",
+    "build": "node node_modules\\vite\\bin\\vite.js build",
     "dev": "cross-env VITE_DEV=1 electron .",
     "start": "npm run build && electron .",
-    "dist": "npm run build && node20\\node-v20.18.1-win-x64\\node.exe scripts\\build-dist.js",
-    "publish:site": "npm run dist && node20\\node-v20.18.1-win-x64\\node.exe scripts\\publish-site.js"
+    "dist": "npm run build && node scripts\\build-dist.js",
+    "publish:site": "npm run dist && node scripts\\publish-site.js"
   },
   "dependencies": {
     "echarts": "^5.5.1",

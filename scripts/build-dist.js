@@ -22,7 +22,7 @@ const stamp = `${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate()
   + `${pad(now.getHours())}${pad(now.getMinutes())}${pad(now.getSeconds())}`
 
 const outRel = `release/build-${stamp}`
-const nodeExe = path.join(root, 'node20', 'node-v20.18.1-win-x64', 'node.exe')
+const nodeExe = process.execPath
 const builderCli = path.join(root, 'node_modules', 'electron-builder', 'cli.js')
 
 /* ---------- 瘦身：删除 Electron 运行时里应用用不到的文件 ----------
