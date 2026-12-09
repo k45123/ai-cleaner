@@ -1,0 +1,62 @@
+{
+  "name": "ai-cleaner",
+  "productName": "AI 电脑管家",
+  "version": "1.0.0",
+  "description": "AI 驱动的电脑清理助手 —— 语义理解文件、安全分级清理、一键生成体检报告",
+  "main": "electron/main.js",
+  "author": "AI Cleaner",
+  "scripts": {
+    "dev:vite": "node20\\node-v20.18.1-win-x64\\node.exe node_modules\\vite\\bin\\vite.js",
+    "build": "node20\\node-v20.18.1-win-x64\\node.exe node_modules\\vite\\bin\\vite.js build",
+    "dev": "cross-env VITE_DEV=1 electron .",
+    "start": "npm run build && electron .",
+    "dist": "npm run build && node20\\node-v20.18.1-win-x64\\node.exe scripts\\build-dist.js",
+    "publish:site": "npm run dist && node20\\node-v20.18.1-win-x64\\node.exe scripts\\publish-site.js"
+  },
+  "dependencies": {
+    "echarts": "^5.5.1",
+    "vue": "^3.5.13"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.2.1",
+    "cross-env": "^7.0.3",
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8",
+    "vite": "^5.4.11"
+  },
+  "build": {
+    "appId": "com.aicleaner.app",
+    "electronDist": "node_modules/electron/dist",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "electron/**",
+      "dist/**",
+      "assets/**",
+      "!node_modules/**"
+    ],
+    "electronLanguages": [
+      "zh-CN",
+      "en-US"
+    ],
+    "compression": "maximum",
+    "asarUnpack": [
+      "assets/**"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "assets/app-icon.ico",
+      "artifactName": "AI-Cleaner-Setup-${version}.${ext}",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "createDesktopShortcut": false,
+      "createStartMenuShortcut": false,
+      "include": "assets/installer.nsh",
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}

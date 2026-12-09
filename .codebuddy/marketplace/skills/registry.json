@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "scope": "project",
+  "entries": [
+    {
+      "ref": {
+        "providerId": "marketplace",
+        "resourceId": "frontsize-design-system-m",
+        "displayName": "前端设计系统",
+        "version": "1.0.0"
+      },
+      "scope": "project",
+      "directoryName": "frontsize-design-system-m",
+      "skillFileRelativePath": "SKILL.md",
+      "installedVersion": "1.0.0",
+      "installedAt": 1796024712526,
+      "updatedAt": 1796024715674,
+      "contentBaseline": "d08bea6b76af7c81acf23c61dcd1f452f16be7a3007428e92a6a39bb969feea1"
+    }
+  ]
+}

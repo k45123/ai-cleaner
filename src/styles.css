@@ -1,0 +1,204 @@
+:root {
+  --bg: #f4f0f8;
+  --card: #fdfbff;
+  --surface: #ffffff;
+  --border: #e4d9ee;
+  --text: #2b1e38;
+  --text-2: #746483;
+  --text-3: #8b7f99;
+  --hover: #f8f4fb;
+  --scrollbar: #d8cfe3;
+  --primary: #6d3fa3;
+  --primary-hover: #573187;
+  --primary-light: #f1e8f9;
+  --on-primary: #ffffff;
+  --on-danger: #ffffff;
+  --accent: #c9a227;
+  --accent-light: #f8f0d2;
+  --green: #5d8f70;
+  --green-bg: #eaf4ee;
+  --green-border: #cfe3d5;
+  --yellow: #a57822;
+  --yellow-bg: #fbf3df;
+  --yellow-border: #ecdcb8;
+  --red: #a94f57;
+  --red-bg: #f9ecee;
+  --red-border: #eed2d6;
+  --radius: 14px;
+  --shadow: 0 2px 8px rgba(43, 30, 56, .06), 0 1px 2px rgba(43, 30, 56, .04);
+  --shadow-hover: 0 10px 26px rgba(43, 30, 56, .12), 0 2px 6px rgba(43, 30, 56, .06);
+  --ripple: rgba(109, 63, 163, .22);
+}
+
+[data-theme="dark"] {
+  --bg: #171020;
+  --card: #211829;
+  --surface: #2b2136;
+  --border: #3a2d49;
+  --text: #ede5f5;
+  --text-2: #b3a4c4;
+  --text-3: #8f7fa2;
+  --hover: #2c2138;
+  --scrollbar: #4a3a5c;
+  --primary: #b98cf0;
+  --primary-hover: #cba6f7;
+  --primary-light: #33264a;
+  --on-primary: #1b1226;
+  --on-danger: #2a1418;
+  --accent: #e0bf5c;
+  --accent-light: #3a2f1c;
+  --green: #82c79d;
+  --green-bg: #1e3328;
+  --green-border: #2f4c3b;
+  --yellow: #dcb75f;
+  --yellow-bg: #3a2f1e;
+  --yellow-border: #4d3f24;
+  --red: #e2909a;
+  --red-bg: #3b2328;
+  --red-border: #4f2f34;
+  --shadow: 0 2px 8px rgba(0, 0, 0, .35), 0 1px 2px rgba(0, 0, 0, .3);
+  --shadow-hover: 0 10px 26px rgba(0, 0, 0, .45), 0 2px 6px rgba(0, 0, 0, .3);
+  --ripple: rgba(185, 140, 240, .24);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: "Segoe UI", "Microsoft YaHei", -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  letter-spacing: .01em;
+  overflow: hidden;
+  user-select: none;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  transition: transform .22s ease, box-shadow .22s ease;
+}
+
+/* 波纹交互：指针坐标由 main.js 写入 --mx / --my */
+.btn, .nav-item, .dir-item, .row, .stat, .rc-cell, .chart-row, .report-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.btn::before, .nav-item::before, .dir-item::before, .row::before,
+.stat::before, .rc-cell::before, .chart-row::before, .report-card::before {
+  content: "";
+  position: absolute;
+  left: var(--mx, 50%);
+  top: var(--my, 50%);
+  width: 260px;
+  height: 260px;
+  margin-left: -130px;
+  margin-top: -130px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--ripple) 0%, rgba(255, 255, 255, 0) 68%);
+  transform: scale(0);
+  opacity: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+.btn:hover::before, .nav-item:hover::before, .dir-item:hover::before, .row:hover::before,
+.stat:hover::before, .rc-cell:hover::before, .chart-row:hover::before, .report-card:hover::before {
+  animation: ripple .62s cubic-bezier(.16, .72, .32, 1) both;
+}
+@keyframes ripple {
+  0% { transform: scale(.12); opacity: .85; }
+  60% { opacity: .5; }
+  100% { transform: scale(1); opacity: 0; }
+}
+
+.btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  padding: 9px 18px;
+  border-radius: 10px;
+  font-size: 14px;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(43, 30, 56, .04);
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease, background .2s ease, color .2s ease;
+}
+.btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-hover);
+}
+.btn.primary {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
+  box-shadow: 0 4px 12px rgba(109, 63, 163, .20);
+}
+.btn.primary:hover {
+  background: var(--primary-hover);
+  color: var(--on-primary);
+  box-shadow: 0 8px 20px rgba(109, 63, 163, .28);
+}
+.btn.large { padding: 12px 32px; font-size: 16px; }
+.btn.danger { --ripple: rgba(255, 255, 255, .28); background: var(--red); border-color: var(--red); color: var(--on-danger); box-shadow: 0 4px 12px rgba(169, 79, 87, .20); }
+.btn.danger:hover { background: var(--red); filter: brightness(.92); border-color: var(--red); color: var(--on-danger); box-shadow: 0 8px 20px rgba(169, 79, 87, .28); }
+.btn:disabled { opacity: .5; cursor: not-allowed; transform: none; box-shadow: none; }
+.btn:disabled::before { display: none; }
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  font-size: 12px;
+  font-weight: 600;
+}
+.tag.green { background: var(--green-bg); color: var(--green); border-color: var(--green-border); }
+.tag.yellow { background: var(--yellow-bg); color: var(--yellow); border-color: var(--yellow-border); }
+.tag.red { background: var(--red-bg); color: var(--red); border-color: var(--red-border); }
+
+input[type="text"], input[type="password"], textarea {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 14px;
+  outline: none;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: inset 0 1px 2px rgba(43, 30, 56, .03);
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+input::placeholder { color: var(--text-3); }
+input:focus, textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(109, 63, 163, .14); }
+
+.stat:hover, .rc-cell:hover, .chart-row:hover, .report-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+}
+.row:hover { background: var(--hover); transform: translateX(2px); }
+.dir-item:hover { background: var(--primary-light); border-radius: 8px; }
+.nav-item:hover { transform: translateX(2px); }
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: var(--scrollbar); border-radius: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+
+/* 视图切换过渡（App.vue 中的 Transition） */
+.view-enter-active { transition: opacity .18s ease, transform .18s cubic-bezier(.16,.72,.32,1); }
+.view-leave-active { transition: opacity .12s ease, transform .12s ease; }
+.view-enter-from { opacity: 0; transform: translateY(10px); }
+.view-leave-to { opacity: 0; transform: translateY(-6px); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}

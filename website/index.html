@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AI 电脑管家 · 让 AI 读懂你的硬盘</title>
+<meta name="description" content="AI 电脑管家：把文件元数据交给大模型判断，给出「放心清 / 需确认 / 别动它」三级建议与理由。所有清理只进系统回收站，可随时还原。Windows 10 / 11 免费下载。" />
+<meta name="theme-color" content="#6d3fa3" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="AI 电脑管家 · 让 AI 读懂你的硬盘" />
+<meta property="og:description" content="不是按后缀名规则删文件，而是像人一样判断该不该删。三级安全分级 + 回收站可还原 + 元数据不出本机。" />
+<meta property="og:image" content="./assets/app-icon.png" />
+<link rel="icon" type="image/png" href="./assets/app-icon.png" />
+<link rel="apple-touch-icon" href="./assets/app-icon.png" />
+<link rel="stylesheet" href="./assets/style.css" />
+</head>
+<body>
+<a class="skip" href="#download">跳到下载</a>
+
+<header class="site-head" id="top">
+  <div class="wrap head-inner">
+    <a class="brand" href="#top">
+      <img src="./assets/app-icon.png" alt="AI 电脑管家图标" width="38" height="38" />
+      <span class="brand-text">
+        <strong>AI 电脑管家</strong>
+        <em>本地文件智能清理</em>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="主导航">
+      <a href="#features">能力</a>
+      <a href="#how">使用</a>
+      <a href="#safety">安全</a>
+      <a href="#faq">常见问题</a>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="./download/AI-Cleaner-Setup-1.0.0.exe" data-download>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v10m0 0 4-4m-4 4-4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+      下载 Windows 版
+    </a>
+  </div>
+</header>
+
+<main>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="pill">Windows 10 / 11</span> 本地运行 · 免注册 · 离线可用</p>
+        <h1>让 AI 读懂你的硬盘，<br /><span class="grad">而不是按后缀名乱删。</span></h1>
+        <p class="lede">
+          AI 电脑管家把文件的<strong>名称、路径、大小、时间</strong>交给大模型分析，
+          给出「放心清 / 需确认 / 别动它」三级建议和一句人话理由。
+          所有清理只移入<strong>系统回收站</strong>，随手就能还原。
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" href="./download/AI-Cleaner-Setup-1.0.0.exe" data-download>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v10m0 0 4-4m-4 4-4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+            下载安装包
+          </a>
+          <a class="btn btn-ghost btn-lg" href="#features">看看它能做什么</a>
+        </div>
+        <p class="hero-meta">
+          <span>v1.0.0</span><i></i><span>NSIS 安装包</span><i></i><span>64 位 · 约 <span data-size>—</span></span>
+        </p>
+      </div>
+
+      <!-- 应用界面复刻 -->
+      <div class="hero-visual">
+        <div class="mock" role="img" aria-label="AI 电脑管家主界面示意图">
+          <div class="mock-bar">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="mock-title">AI 电脑管家</span>
+          </div>
+          <div class="mock-body">
+            <aside class="mock-side">
+              <div class="mock-brand">
+                <img src="./assets/app-icon.png" alt="" width="24" height="24" />
+                <b>AI 电脑管家</b>
+              </div>
+              <div class="mock-nav">
+                <span class="on">总览首页</span>
+                <span>体检首页</span>
+                <span>清理清单<i class="badge">6</i></span>
+                <span>空间工具</span>
+                <span>体检报告</span>
+                <span>AI 助手</span>
+              </div>
+              <div class="mock-mode"><i></i>大模型已接入</div>
+            </aside>
+            <div class="mock-main">
+              <div class="mock-head">
+                <div>
+                  <b>体检首页</b>
+                  <small>已扫描 128,439 个文件 · 用时 42 秒</small>
+                </div>
+                <span class="mock-cta">开始体检</span>
+              </div>
+              <div class="mock-row">
+                <div class="mock-card gauge">
+                  <div class="ring"><span><b>8.6</b>GB<em>可释放</em></span></div>
+                </div>
+                <div class="mock-card levels">
+                  <div><i class="g"></i>放心清<b>4.2 GB</b></div>
+                  <div><i class="y"></i>需确认<b>3.1 GB</b></div>
+                  <div><i class="n"></i>别动它<b>1.3 GB</b></div>
+                </div>
+              </div>
+              <div class="mock-card map">
+                <div class="tm">
+                  <span class="t1">缓存</span><span class="t2">安装包</span>
+                  <span class="t3">临时文件</span><span class="t4">视频</span>
+                  <span class="t5">日志</span><span class="t6">文档</span>
+                </div>
+              </div>
+              <div class="mock-card advice">
+                <div class="adv">
+                  <span class="tag g">放心清</span>
+                  <p>Chrome 缓存 1.8 GB，浏览器会自动重建。</p>
+                </div>
+                <div class="adv">
+                  <span class="tag y">需确认</span>
+                  <p>微信安装包 320 MB，安装完成后可删。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="float-card fc1" aria-hidden="true"><b>永不读内容</b><small>只上传元数据</small></div>
+        <div class="float-card fc2" aria-hidden="true"><b>可还原</b><small>删除即入回收站</small></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 信任条 -->
+  <section class="strip">
+    <div class="wrap strip-inner">
+      <div class="strip-item"><b>内容不出本机</b><span>不读取、不上传文件内容</span></div>
+      <div class="strip-item"><b>只进回收站</b><span>删除全部可一键还原</span></div>
+      <div class="strip-item"><b>系统目录保护</b><span>Windows / Program Files 禁止扫描</span></div>
+      <div class="strip-item"><b>离线可用</b><span>无网络时回退本地引擎</span></div>
+    </div>
+  </section>
+
+  <!-- 能力 -->
+  <section class="section" id="features">
+    <div class="wrap">
+      <header class="sec-head" data-reveal>
+        <p class="eyebrow">能力</p>
+        <h2>不是更快的规则，是换一种判断方式</h2>
+        <p class="sec-sub">传统清理工具按后缀名和目录匹配删文件，AI 电脑管家先理解这个文件是什么、谁在用、还要不要。</p>
+      </header>
+
+      <div class="cards">
+        <article class="card" data-reveal>
+          <span class="ico">
+            <svg viewBox="0 0 24 24"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.2"/></svg>
+          </span>
+          <h3>AI 语义分类</h3>
+          <p>把文件名、路径、大小、修改时间交给大模型，输出分类、清理建议和一句话理由。不是猜后缀，是理解用途。</p>
+        </article>
+
+        <article class="card" data-reveal>
+          <span class="ico">
+            <svg viewBox="0 0 24 24"><path d="M12 3 4.5 6v6c0 4.5 3.1 7.6 7.5 9 4.4-1.4 7.5-4.5 7.5-9V6L12 3Z"/><path d="m9 12 2 2 4-4"/></svg>
+          </span>
+          <h3>三级安全分级</h3>
+          <p>放心清（缓存、临时文件）、需确认（安装包、陈旧大文件）、别动它（文档、代码、近期使用），一眼看清风险。</p>
+        </article>
+
+        <article class="card" data-reveal>
+          <span class="ico">
+            <svg viewBox="0 0 24 24"><path d="M4 7h16l-1.4 12.2a2 2 0 0 1-2 1.8H7.4a2 2 0 0 1-2-1.8L4 7Z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/><path d="M10 11v5m4-5v5"/></svg>
+          </span>
+          <h3>回收站兜底</h3>
+          <p>清理只调用系统回收站，不做永久删除；路径还要通过二次校验，必须在本次扫描范围内才允许操作。</p>
+        </article>
+
+        <article class="card" data-reveal>
+          <span class="ico">
+            <svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 14v2"/></svg>
+          </span>
+          <h3>隐私优先</h3>
+          <p>只有四项元数据会离开本机，文件名之外的正文永远不会被读取、上传或缓存。</p>
+        </article>
+
+        <article class="card" data-reveal>
+          <span class="ico">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="5" rx="1.5"/><rect x="3" y="13" width="5" height="8" rx="1.5"/><rect x="10" y="10" width="11" height="11" rx="1.5"/></svg>
+          </span>
+          <h3>可视化空间地图</h3>
+          <p>ECharts Treemap 按体积铺开整块磁盘，哪个目录最占地方一目了然，点一下直接进清理清单。</p>
+        </article>
+
+        <article class="card" data-reveal>
+          <span class="ico">
+            <svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12Z"/><path d="M8.5 11.5h7m-7 3h4"/></svg>
+          </span>
+          <h3>AI 助手 + 体检报告</h3>
+          <p>用大白话提问「帮我腾出 5GB」，助手直接给方案；清理完成后生成可分享的体检报告卡片，一键导出 PNG。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 使用步骤 -->
+  <section class="section section-alt" id="how">
+    <div class="wrap">
+      <header class="sec-head" data-reveal>
+        <p class="eyebrow">使用</p>
+        <h2>三步，五分钟收拾干净</h2>
+        <p class="sec-sub">下载安装包后双击即可安装，安装向导支持自定义目录，不会捆绑任何附加软件。</p>
+      </header>
+
+      <ol class="steps">
+        <li data-reveal>
+          <span class="num">01</span>
+          <h3>下载安装包</h3>
+          <p>点击页面上的下载按钮，得到 <code>AI-Cleaner-Setup-1.0.0.exe</code>，约 <span data-size>—</span>。</p>
+        </li>
+        <li data-reveal>
+          <span class="num">02</span>
+          <h3>双击安装</h3>
+          <p>按向导下一步即可，可自选安装位置。首次运行时 Windows 可能弹出 SmartScreen 提示，选择「更多信息 → 仍要运行」。</p>
+        </li>
+        <li data-reveal>
+          <span class="num">03</span>
+          <h3>体检、勾选、清理</h3>
+          <p>选择要扫描的目录开始体检，AI 给出分级建议后逐项勾选，确认清理即移入回收站。</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 安全 -->
+  <section class="section" id="safety">
+    <div class="wrap safety-grid">
+      <div class="safety-copy" data-reveal>
+        <p class="eyebrow">安全</p>
+        <h2>删文件这件事，<br />我们默认它是危险的。</h2>
+        <p class="sec-sub">
+          清理工具最怕的不是清不干净，而是清错。所以整条链路上，每一处都留了退路和硬性限制。
+        </p>
+        <ul class="checks">
+          <li>系统目录（Windows、Program Files、ProgramData 等）在代码层面禁止扫描与删除</li>
+          <li>删除路径需二次校验，必须落在本次扫描结果内，防止路径被篡改</li>
+          <li>清理动作统一走回收站，不做永久删除，随时可以还原</li>
+          <li>AI 只收到四项元数据，文件内容不出本机</li>
+          <li>断网、没配 API Key 时自动回退本地引擎，功能不中断</li>
+        </ul>
+      </div>
+
+      <div class="compare" data-reveal>
+        <div class="compare-head">
+          <span>对比项</span><span class="old">按规则清理</span><span class="new">AI 电脑管家</span>
+        </div>
+        <div class="compare-row"><span>判断依据</span><span class="old">后缀名 / 目录</span><span class="new">语义理解</span></div>
+        <div class="compare-row"><span>误删风险</span><span class="old">无法解释</span><span class="new">三级分级</span></div>
+        <div class="compare-row"><span>删除理由</span><span class="old">无</span><span class="new">逐项说明</span></div>
+        <div class="compare-row"><span>可还原</span><span class="old">部分</span><span class="new">全部回收站</span></div>
+        <div class="compare-row"><span>系统目录</span><span class="old">依赖配置</span><span class="new">硬编码禁止</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 下载 -->
+  <section class="section download-sec" id="download">
+    <div class="wrap">
+      <div class="download-card" data-reveal>
+        <div class="dl-main">
+          <img src="./assets/app-icon.png" alt="" width="64" height="64" />
+          <div>
+            <h2>下载 AI 电脑管家</h2>
+            <p>Windows 10 / 11（64 位）· 安装包 <span data-size>—</span> · 版本 v1.0.0 · 更新于 2026-12-07</p>
+            <a class="btn btn-primary btn-lg" href="./download/AI-Cleaner-Setup-1.0.0.exe" data-download>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v10m0 0 4-4m-4 4-4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+              下载 Windows 安装包
+            </a>
+            <p class="dl-note" id="os-note"></p>
+          </div>
+        </div>
+        <div class="dl-side">
+          <h3>安装前请确认</h3>
+          <dl>
+            <div><dt>文件格式</dt><dd>.exe（NSIS 安装向导）</dd></div>
+            <div><dt>安装方式</dt><dd>双击运行，可选安装目录</dd></div>
+            <div><dt>是否捆绑</dt><dd>无，安装包不含第三方组件</dd></div>
+            <div><dt>网络要求</dt><dd>可离线使用</dd></div>
+          </dl>
+          <p class="sha">SHA-256：<code data-sha>构建后自动生成</code></p>
+        </div>
+      </div>
+
+      <div class="dl-tips">
+        <div>
+          <h3>看到「Windows 已保护你的电脑」怎么办？</h3>
+          <p>这是 SmartScreen 对未做代码签名的安装包的常规提示，不代表文件有问题。点击<strong>「更多信息」</strong>，再点<strong>「仍要运行」</strong>即可继续安装。</p>
+        </div>
+        <div>
+          <h3>安装位置与卸载</h3>
+          <p>安装向导里可以修改安装目录；程序会创建桌面与开始菜单快捷方式（可在安装器中取消）。卸载时快捷方式一并清除。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section section-alt" id="faq">
+    <div class="wrap faq-wrap">
+      <header class="sec-head" data-reveal>
+        <p class="eyebrow">常见问题</p>
+        <h2>你可能想先问清楚的几件事</h2>
+      </header>
+
+      <div class="faq" data-reveal>
+        <details>
+          <summary>会不会把我的文档删掉？</summary>
+          <p>不会。文档、代码、近期修改过的文件会被归为「别动它」，默认不勾选；所有清理动作都进回收站，误清可以还原。</p>
+        </details>
+        <details>
+          <summary>我的文件内容会被上传吗？</summary>
+          <p>不会。只有文件名、路径、大小、修改时间四项元数据会发给大模型。文件正文从不读取。</p>
+        </details>
+        <details>
+          <summary>必须联网、必须填 API Key 吗？</summary>
+          <p>都不是。默认使用本地模拟分类引擎，装完就能完整走完流程；在设置里填自己的 API Key 并切换到大模型模式，分类会更准。</p>
+        </details>
+        <details>
+          <summary>支持 Windows 7 或 Mac 吗？</summary>
+          <p>目前只发布 Windows 10 / 11 的 64 位安装包，其他系统暂未提供。</p>
+        </details>
+        <details>
+          <summary>安装包为什么没有数字签名？</summary>
+          <p>个人项目未申请代码签名证书，因此 Windows 会提示未知发布者。你可以先核对页面上给出的 SHA-256 校验值，再决定是否安装。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <div class="foot-brand">
+      <img src="./assets/app-icon.png" alt="" width="32" height="32" />
+      <div>
+        <b>AI 电脑管家</b>
+        <span>AI 驱动的本地文件清理工具</span>
+      </div>
+    </div>
+    <p class="foot-note">所有清理均可还原 · 文件内容不出本机</p>
+    <p class="foot-copy">© <span id="year">2026</span> AI 电脑管家</p>
+  </div>
+</footer>
+
+<!-- 获取安装包弹窗：公网发布时下载按钮的兜底引导 -->
+<div class="modal" id="dl-modal" role="dialog" aria-modal="true" aria-labelledby="dl-modal-title" aria-hidden="true">
+  <div class="modal-backdrop" data-modal-close></div>
+  <div class="modal-card" role="document">
+    <button class="modal-x" type="button" data-modal-close aria-label="关闭">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+
+    <div class="modal-head">
+      <img src="./assets/app-icon.png" alt="" width="46" height="46" />
+      <div>
+        <h3 id="dl-modal-title">获取安装包</h3>
+        <p>AI-Cleaner-Setup-1.0.0.exe · <span data-size>—</span> · Windows 10 / 11 64 位</p>
+      </div>
+    </div>
+
+    <p class="modal-desc" data-modal-desc>安装包约 88.3 MB，点击下面的按钮立即开始下载。</p>
+
+    <div class="modal-actions">
+      <a class="btn btn-primary btn-lg" data-modal-primary href="./download/AI-Cleaner-Setup-1.0.0.exe" download>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v10m0 0 4-4m-4 4-4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+        <span data-modal-label>直接下载安装包</span>
+      </a>
+    </div>
+
+    <p class="modal-url">备用地址（内网）：<code data-lan-url>http://10.7.5.210:8080/download/AI-Cleaner-Setup-1.0.0.exe</code></p>
+
+    <dl class="modal-fine">
+      <div><dt>文件格式</dt><dd>.exe（NSIS 安装向导，不含第三方组件）</dd></div>
+      <div><dt>安装方式</dt><dd>双击运行，可选安装目录，可离线使用</dd></div>
+      <div><dt>SHA-256</dt><dd><code data-sha>—</code></dd></div>
+    </dl>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="./assets/app.js"></script>
+</body>
+</html>
