@@ -2,3 +2,5 @@ node_modules/
 dist/
 release/
 *.log
+node20/node-v20.18.1-win-x64/node.exe
+website/download/*.exe
